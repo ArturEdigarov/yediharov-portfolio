@@ -4,7 +4,7 @@ My developer portfolio: a 3D landing page, case studies of my projects, and a wo
 
 **[Open the portfolio](https://artur-yediharov.vercel.app)**
 
-![Landing page of the portfolio](docs/landing.webp)
+![Landing page of the portfolio](docs/screen)
 
 ## Highlights
 - 3D scene with React Three Fiber, a Draco-compressed model and a self-hosted HDR environment
