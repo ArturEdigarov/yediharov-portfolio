@@ -4,6 +4,7 @@ import { useEffect, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { projects, type Project } from '../data/projects'
 import { experience, profile, stack } from '../data/profile'
+import ResumeMenu from './ResumeMenu'
 import useLandingStore from '../store/landing'
 
 // A pinned chapter: it stays in place while the reader scrolls through it,
@@ -97,13 +98,9 @@ const Intro = () => {
       </motion.p>
 
       <motion.div {...reveal(0.6)} className="mt-8 flex flex-wrap items-center gap-3">
-        <a
-          href={profile.cvUrl}
-          download={profile.cvFileName}
-          className="rounded-full bg-accent px-5 py-2.5 text-[0.9375rem] font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
-        >
+        <ResumeMenu className="cursor-pointer rounded-full bg-accent px-5 py-2.5 text-[0.9375rem] font-semibold text-accent-ink transition-colors hover:bg-accent-hover">
           Download resume
-        </a>
+        </ResumeMenu>
         <a
           href={`mailto:${profile.email}`}
           className="rounded-full px-5 py-2.5 text-[0.9375rem] font-semibold text-ink ring-1 ring-line transition-colors ring-inset hover:ring-ink-soft"

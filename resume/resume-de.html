@@ -1,0 +1,109 @@
+<!doctype html>
+<!--
+  Source of the public resume (public/files/Artur_Yediharov_Lebenslauf.pdf).
+  To change it: edit the text below, open this file in Chrome and print it (Cmd+P) with
+  "Save as PDF", paper size A4, margins "None", and "Background graphics" on.
+  Then save over the PDF in public/files, and update the other language too.
+  Keep it to ONE page and keep the text real (no images of text), so that applicant
+  tracking systems can read it.
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8"><title>Artur Yediharov – Lebenslauf</title>
+<meta name="author" content="Artur Yediharov">
+<style>
+@font-face { font-family: Resume; font-weight: 400; src: url("fonts/Inter_400Regular.ttf") }
+@font-face { font-family: Resume; font-weight: 600; src: url("fonts/Inter_600SemiBold.ttf") }
+@font-face { font-family: Resume; font-weight: 700; src: url("fonts/Inter_700Bold.ttf") }
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body { width: 210mm; height: 297mm; font: 8.7pt/1.38 Resume, Arial, sans-serif; color: #1d1d22; display: flex; flex-direction: column }
+a { color: inherit; text-decoration: none }
+header { position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center; gap: 8mm;
+  padding: 7mm 16mm; color: #fff; background: #171512; border-bottom: 1.2mm solid #c8b4f6 }
+header::before, header::after { content: ""; position: absolute; border: .3mm solid rgba(255, 255, 255, .1); border-radius: 50% }
+header::before { width: 120mm; height: 120mm; top: -50mm; right: -34mm }
+header::after { width: 84mm; height: 84mm; top: -32mm; right: -16mm }
+header img { position: relative; z-index: 1; flex: none; width: 34mm; height: 42mm; object-fit: cover; object-position: 50% 20%;
+  border: .7mm solid #c8b4f6; border-radius: 4mm }
+h1 { font-size: 29pt; line-height: 1.08; font-weight: 700; letter-spacing: -.03em }
+.role { font-size: 11.6pt; font-weight: 600; color: #c8b4f6; margin: 1.4mm 0 3mm }
+.contact { color: #e4e0da; font-size: 8.7pt; line-height: 1.6 }
+.contact .link { color: #fff }
+main { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 5mm 16mm 6mm }
+h2 { display: flex; align-items: center; gap: 2.4mm; font-size: 10.2pt; font-weight: 700; color: #5530ad; margin-bottom: 1.2mm }
+h2::before { content: ""; width: 5mm; height: 1mm; border-radius: 1mm; background: #5530ad }
+h2::after { content: ""; flex: 1; height: .25mm; background: #dcd6ea }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm }
+.row span:last-child { color: #5530ad; font-weight: 600; font-size: 8.3pt; white-space: nowrap }
+h3 { font-size: 9.4pt; font-weight: 700 }
+h4 { font-size: 8.9pt; font-weight: 600; margin-top: 1.2mm }
+h4 span, .row h3 span:last-child, h3 span { font-weight: 400; font-size: inherit; color: #55555e }
+.work { border-left: .5mm solid #dccff8; padding-left: 3.4mm; margin-top: .6mm }
+ul { padding-left: 3.6mm; margin-top: .2mm }
+li { margin-top: .2mm }
+li::marker { color: #5530ad }
+.skills div { padding: 2.2mm 4mm 2.4mm; border-radius: 2.5mm; background: #f5f2fb }
+.skills p + p { margin-top: .5mm }
+.skills b { font-weight: 600 }
+.proj + .proj { margin-top: .9mm }
+.link { color: #5530ad; font-weight: 400 }
+</style></head><body>
+<header><div><h1>Artur Yediharov</h1><p class="role">Fullstack-Entwickler · Laravel, React, TypeScript</p>
+<div class="contact"><p>Hameln, Region Hannover · vor Ort, hybrid oder remote</p>
+<p><a href="mailto:arturedigarov07@gmail.com">arturedigarov07@gmail.com</a> · <a href="tel:+4915172367589">+49 151 72367589</a></p>
+<p><a class="link" href="https://artur-yediharov.vercel.app">artur-yediharov.vercel.app</a> · <a class="link" href="https://github.com/ArturEdigarov">github.com/ArturEdigarov</a></p>
+<p><a class="link" href="https://www.linkedin.com/in/artur-yediharov-0b2524372/">linkedin.com/in/artur-yediharov-0b2524372</a></p>
+</div></div><img src="portrait.jpg" alt="Artur Yediharov"></header>
+<main>
+<section><h2>Profil</h2>
+<p>Fullstack-Entwickler mit über einem Jahr Berufserfahrung in Kundenprojekten. Ich habe ein Buchungssystem von 2008 mit Laravel und Filament neu entwickelt und die komplette Software eines Cocktailautomaten geschrieben, der auf einer Veranstaltung mit 250 Gästen im Einsatz war. Aktuell führe ich zwei Mitarbeitende und stehe im direkten Kundenkontakt. KI-Werkzeuge wie Claude Code gehören zu meinem Arbeitsablauf, abgesichert durch automatisierte Tests und CI.</p>
+</section>
+<section class="skills"><h2>Kenntnisse</h2>
+<div><p><b>Backend:</b> PHP, Laravel, Filament, Go, MySQL, Appwrite</p>
+<p><b>Frontend:</b> TypeScript, JavaScript, React, Tailwind CSS, TanStack Query, Three.js, Vite</p>
+<p><b>KI in der Entwicklung:</b> Claude Code, KI-gestützte Entwicklung, Einbindung von KI-Agenten in den Workflow</p>
+<p><b>KI, aktuell im Ausbau:</b> Integration von LLM-APIs, Retrieval-Augmented Generation (RAG), KI-Agenten</p>
+<p><b>Qualität und DevOps:</b> Pest, GitHub Actions (CI/CD), Git, Pull Requests, Docker, Vercel</p>
+<p><b>CMS und E-Commerce:</b> Magento 2, WordPress, Elementor, TYPO3</p>
+</div></section>
+<section><h2>Berufserfahrung</h2>
+<div class="row"><h3>Softwareentwickler <span>· SOL Webservice &amp; Consulting</span></h3>
+<span>10/2025 – heute</span></div><div class="work"><h4>Teamführung und Kundenkontakt <span>· 2 Mitarbeitende</span></h4>
+<ul><li>Projekte in Aufgaben aufgeteilt, an zwei Mitarbeitende delegiert und Fristen gesteuert</li>
+<li>Direkte Kommunikation mit Kunden</li>
+</ul>
+<h4>FeWoBooking <span>· Buchungssystem für Ferienwohnungen · Laravel 13, Filament 5, MySQL, Pest</span></h4>
+<ul><li>Ein seit 2008 laufendes System aus reinem PHP eigenständig auf Laravel und Filament neu entwickelt</li>
+<li>Preislogik mit Saisons, Rabatten, Gutscheinen und Kurtaxe aus dem Altsystem übernommen</li>
+<li>Ablauf von der Anfrage bis zum Mietvertrag, Belegungskalender und Dashboard für mehrere Objekte umgesetzt</li>
+<li>Automatisierte Tests und Codestil-Prüfung bei jedem Pull Request mit GitHub Actions eingerichtet</li>
+</ul>
+<h4>SOLMIX <span>· Software für einen Cocktailautomaten · Go, React, TypeScript, Wails, Raspberry Pi</span></h4>
+<ul><li>Gesamte Software allein entwickelt: Steuerung in Go, Touch-Oberfläche in React und Web-App fürs Smartphone</li>
+<li>9 Pumpen über GPIO angesteuert und Rezepte anhand der gemessenen Durchflussrate in Laufzeiten umgerechnet</li>
+<li>Bestellung per QR- und Barcode umgesetzt, mit festen Grenzen für Füllmenge und Alkohol</li>
+</ul>
+<h4>Magento-2-Shops <span>· Wartung und Weiterentwicklung</span></h4>
+<ul><li>Shops wie Intersport, Wellner und pieperconcept.shop optimiert und um neue Funktionen und Designs erweitert</li>
+</ul>
+</div><div style="margin-top:1.4mm"><div class="row"><h3>Barkeeper <span>· Ciao Napoli &amp; Me Lounge</span></h3>
+<span>08/2024 – 10/2025</span></div></div></section>
+<section><h2>Weitere Projekte</h2>
+<div class="proj"><h3>Garov Social <span>· React, TypeScript, Appwrite, TanStack Query, Zod ·</span> <a class="link" href="https://garov-social-app-mvp.vercel.app">garov-social-app-mvp.vercel.app</a></h3>
+<p>Soziales Netzwerk mit Anmeldung, Bild-Posts, Likes, Follower-Funktion, Suche und Infinite Scroll.</p>
+</div><div class="proj"><h3>3D-Portfolio <span>· React Three Fiber, TypeScript, GSAP, Zustand ·</span> <a class="link" href="https://artur-yediharov.vercel.app">artur-yediharov.vercel.app</a></h3>
+<p>Interaktive 3D-Szene, die in einen bedienbaren macOS-Desktop oder am Smartphone in iOS übergeht.</p>
+</div><div class="proj"><h3>Kohlhoff Projekte <span>· WordPress, Elementor ·</span> <a class="link" href="https://kohlhoffprojekte.de">kohlhoffprojekte.de</a></h3>
+<p>Website für ein Immobilienunternehmen, eigenständig umgesetzt.</p>
+</div></section>
+<section><h2>Ausbildung</h2>
+<div class="row"><h3>Schiller-Gymnasium Hameln <span>· bilingualer Zweig, Schwerpunkt Mathematik, Teilzeit</span></h3>
+<span>09/2022 – heute</span></div><div class="row"><h3>Lyzeum 150, Charkiw <span>· Abschluss dem Abitur gleichwertig, Note 1,66</span></h3>
+<span>bis 06/2024</span></div><div class="row"><h3>IT STEP Computer Academy <span>· Frontend-Entwicklung, 12 Monate</span></h3>
+<span>09/2020 – 09/2021</span></div></section>
+<section><h2>Sprachen</h2>
+<p>Deutsch B2 (Ziel: C1) · Englisch B2 · Russisch Muttersprache · Ukrainisch Muttersprache · Führerschein Klasse B</p>
+</section>
+</main></body></html>

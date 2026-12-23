@@ -6,12 +6,6 @@ export const profile = {
   headline: "Fullstack developer",
   location: "Hannover, Germany",
   email: "arturedigarov07@gmail.com",
-  // The public resume: no street address, phone number or birth date.
-  // The source is in resume/resume-en.html. Do not point this at public/files/resume.pdf.
-  cvUrl: "/files/Artur_Yediharov_Resume.pdf",
-  cvFileName: "Artur_Yediharov_Resume.pdf",
-  // A picture of the first page, for places that cannot render the PDF.
-  cvPreview: "/images/resume-preview.webp",
   github: "https://github.com/ArturEdigarov",
   linkedin: "https://www.linkedin.com/in/artur-yediharov-0b2524372/",
   portrait: {
@@ -30,6 +24,39 @@ export const profile = {
     "I'm looking for my next role as a developer, and I'm open to employment or contract work, on site or remote.",
   ],
 };
+
+export type ResumeLang = "en" | "de";
+
+export interface ResumeFile {
+  lang: ResumeLang;
+  // The language and the document title, each written in its own language.
+  language: string;
+  title: string;
+  url: string;
+  fileName: string;
+  // A picture of the first page, for places that cannot render the PDF.
+  preview: string;
+}
+
+// The sources are resume/resume-en.html and resume/resume-de.html.
+export const resumes: ResumeFile[] = [
+  {
+    lang: "en",
+    language: "English",
+    title: "Resume",
+    url: "/files/Artur_Yediharov_Resume.pdf",
+    fileName: "Artur_Yediharov_Resume.pdf",
+    preview: "/images/resume-preview-en.webp",
+  },
+  {
+    lang: "de",
+    language: "Deutsch",
+    title: "Lebenslauf",
+    url: "/files/Artur_Yediharov_Lebenslauf.pdf",
+    fileName: "Artur_Yediharov_Lebenslauf.pdf",
+    preview: "/images/resume-preview-de.webp",
+  },
+];
 
 export interface TimelineEntry {
   period: string;
