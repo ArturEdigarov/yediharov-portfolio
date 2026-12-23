@@ -1,5 +1,6 @@
 import { Moon, Sun } from 'lucide-react'
 import { profile } from '../data/profile'
+import ResumeMenu from './ResumeMenu'
 import useThemeStore from '../store/theme'
 import useLandingStore, { CHAPTERS, type ChapterIndex } from '../store/landing'
 
@@ -63,14 +64,10 @@ const SiteHeader = () => {
           >
             {theme === 'dark' ? <Sun aria-hidden className="h-[1.125rem] w-[1.125rem]" /> : <Moon aria-hidden className="h-[1.125rem] w-[1.125rem]" />}
           </button>
-          <a
-            href={profile.cvUrl}
-            download={profile.cvFileName}
-            className="ml-2 rounded-full bg-accent px-4 py-1.5 font-semibold whitespace-nowrap text-accent-ink transition-colors hover:bg-accent-hover"
-          >
+          <ResumeMenu className="ml-2 cursor-pointer rounded-full bg-accent px-4 py-1.5 font-semibold whitespace-nowrap text-accent-ink transition-colors hover:bg-accent-hover">
             <span className="max-sm:hidden">Download resume</span>
             <span className="sm:hidden">Resume</span>
-          </a>
+          </ResumeMenu>
         </div>
       </div>
     </header>

@@ -1,26 +1,27 @@
 import { Briefcase, Code, FileDown, Mail } from 'lucide-react'
 import type { ComponentType } from 'react'
+import ResumeMenu from '../../components/ResumeMenu'
 import { availability } from '../../data/desktop'
 import { languages, profile } from '../../data/profile'
 import { Group, Row } from '../components/Screen'
+
+const ACTION_CLASS =
+  'flex flex-col items-center gap-1.5 rounded-[12px] bg-[var(--ios-cell)] py-2.5 text-[11px] leading-none font-medium text-[var(--ios-tint)] transition-opacity active:opacity-50'
 
 const Action = ({
   Icon,
   label,
   href,
-  download,
 }: {
   Icon: ComponentType<{ className?: string; strokeWidth?: number }>
   label: string
   href: string
-  download?: string
 }) => (
   <a
     href={href}
-    download={download}
-    target={download ? undefined : '_blank'}
+    target="_blank"
     rel="noopener noreferrer"
-    className="flex flex-col items-center gap-1.5 rounded-[12px] bg-[var(--ios-cell)] py-2.5 text-[11px] leading-none font-medium text-[var(--ios-tint)] transition-opacity active:opacity-50"
+    className={ACTION_CLASS}
   >
     <Icon aria-hidden className="size-6" strokeWidth={1.9} />
     {label}
@@ -46,7 +47,10 @@ const ContactApp = () => (
       <Action Icon={Mail} label="Email" href={`mailto:${profile.email}`} />
       <Action Icon={Briefcase} label="LinkedIn" href={profile.linkedin} />
       <Action Icon={Code} label="GitHub" href={profile.github} />
-      <Action Icon={FileDown} label="Resume" href={profile.cvUrl} download={profile.cvFileName} />
+      <ResumeMenu className={ACTION_CLASS}>
+        <FileDown aria-hidden className="size-6" strokeWidth={1.9} />
+        Resume
+      </ResumeMenu>
     </div>
 
     <Group className="mt-5">

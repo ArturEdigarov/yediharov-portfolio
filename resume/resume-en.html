@@ -1,666 +1,109 @@
 <!doctype html>
 <!--
   Source of the public resume (public/files/Artur_Yediharov_Resume.pdf).
-
   To change it: edit the text below, open this file in Chrome and print it (Cmd+P) with
   "Save as PDF", paper size A4, margins "None", and "Background graphics" on.
-  Then save over the PDF in public/files.
-
+  Then save over the PDF in public/files, and update the other language too.
   Keep it to ONE page and keep the text real (no images of text), so that applicant
-  tracking systems can read it. Colours are the variables at the top of the style block.
+  tracking systems can read it.
 -->
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Artur Yediharov, Resume</title>
-    <meta name="author" content="Artur Yediharov" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap"
-    />
-    <style>
-      @page {
-        size: A4;
-        margin: 0;
-      }
-      :root {
-        --dark: #171512;
-        --paper: #ffffff;
-        --sand: #f4f0ea;
-        --ink: #1c1a17;
-        --soft: #4c4740;
-        --faint: #7a746b;
-        --line: #dedad2;
-        /* Two tones of the site's lilac: light on the dark header, deep on white for readable text and lines. */
-        --accent: #c8b4f6;
-        --accent-ink: #5f35bd;
-      }
-      * {
-        box-sizing: border-box;
-        margin: 0;
-      }
-      html {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      body {
-        position: relative;
-        width: 210mm;
-        height: 297mm;
-        overflow: hidden;
-        font-family: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
-        font-size: 8.3pt;
-        line-height: 1.33;
-        color: var(--ink);
-        background: var(--paper);
-      }
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-      svg {
-        display: block;
-      }
-
-      /* Hero */
-      .hero {
-        position: relative;
-        height: 75mm;
-        padding: 8mm 14mm 0;
-        color: #fff;
-        background: var(--dark);
-        overflow: hidden;
-      }
-      .hero::before,
-      .hero::after {
-        content: "";
-        position: absolute;
-        border: 0.3mm solid rgba(255, 255, 255, 0.1);
-        border-radius: 50%;
-      }
-      .hero::before {
-        width: 120mm;
-        height: 120mm;
-        top: -62mm;
-        right: -34mm;
-      }
-      .hero::after {
-        width: 84mm;
-        height: 84mm;
-        top: -44mm;
-        right: -16mm;
-      }
-      .eyebrow {
-        font-size: 7.6pt;
-        font-weight: 700;
-        letter-spacing: 0.05em;
-        color: var(--accent);
-      }
-      h1 {
-        margin-top: 1.6mm;
-        font-size: 34pt;
-        line-height: 1;
-        font-weight: 800;
-        letter-spacing: -0.035em;
-      }
-      .tagline {
-        margin-top: 2mm;
-        font-size: 11.5pt;
-        font-weight: 500;
-      }
-      .tagline span {
-        color: #9a948a;
-      }
-      .pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 2mm;
-        margin-top: 3.2mm;
-        padding: 1.2mm 4mm;
-        border-radius: 99mm;
-        font-size: 7.8pt;
-        font-weight: 700;
-        color: var(--dark);
-        background: var(--accent);
-      }
-      .pill i {
-        width: 1.8mm;
-        height: 1.8mm;
-        border-radius: 50%;
-        background: var(--dark);
-      }
-      .contact {
-        display: grid;
-        grid-template-columns: auto auto;
-        grid-template-rows: repeat(3, auto);
-        grid-auto-flow: column;
-        justify-content: start;
-        gap: 1.5mm 12mm;
-        margin-top: 3.8mm;
-        padding: 0;
-        list-style: none;
-        font-size: 8.1pt;
-        font-weight: 500;
-      }
-      .contact li {
-        display: flex;
-        align-items: center;
-        gap: 2.4mm;
-      }
-      .contact svg {
-        width: 3.2mm;
-        height: 3.2mm;
-        stroke: var(--accent);
-        fill: none;
-        stroke-width: 1.8;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-      .portrait-wrap {
-        position: absolute;
-        top: 8mm;
-        right: 15mm;
-        width: 36mm;
-        height: 44mm;
-      }
-      .portrait-wrap::before {
-        content: "";
-        position: absolute;
-        inset: 2.4mm -2.4mm -2.4mm 2.4mm;
-        border-radius: 5mm;
-        background: #2b2340;
-      }
-      .portrait {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        border: 0.7mm solid var(--accent);
-        border-radius: 5mm;
-        object-fit: cover;
-        object-position: 50% 20%;
-      }
-
-      /* Key numbers */
-      .kpis {
-        position: relative;
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 4mm;
-        margin: -11mm 14mm 0;
-      }
-      .kpi {
-        padding: 2.8mm 4mm 2.6mm;
-        border-radius: 3.2mm;
-        background: #fff;
-        box-shadow: 0 0.4mm 3mm rgba(23, 21, 18, 0.18);
-        border: 0.2mm solid var(--line);
-      }
-      .kpi b {
-        display: block;
-        font-size: 18pt;
-        line-height: 1;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-      }
-      .kpi i {
-        display: block;
-        width: 5mm;
-        height: 0.9mm;
-        margin: 1.4mm 0;
-        border-radius: 1mm;
-        background: var(--accent-ink);
-      }
-      .kpi span {
-        display: block;
-        font-size: 6.9pt;
-        line-height: 1.25;
-        color: var(--faint);
-      }
-
-      /* Body */
-      .body {
-        display: grid;
-        grid-template-columns: 1fr 62mm;
-        gap: 8mm;
-        margin: 5mm 14mm 0;
-      }
-      h2 {
-        display: flex;
-        align-items: center;
-        gap: 2.4mm;
-        margin-bottom: 2.2mm;
-        font-size: 8pt;
-        font-weight: 700;
-        letter-spacing: 0.05em;
-      }
-      h2::before {
-        content: "";
-        width: 4.6mm;
-        height: 0.9mm;
-        border-radius: 1mm;
-        background: var(--accent-ink);
-      }
-      .main section + section {
-        margin-top: 3.6mm;
-      }
-      .profile {
-        font-size: 8.5pt;
-        line-height: 1.42;
-      }
-      .profile b {
-        font-weight: 700;
-      }
-
-      .job {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 4mm;
-        padding-bottom: 1.3mm;
-        border-bottom: 0.25mm solid var(--line);
-      }
-      .job strong {
-        font-size: 10.2pt;
-        font-weight: 700;
-      }
-      .job .where {
-        color: var(--soft);
-      }
-      .job time {
-        font-size: 7.4pt;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        color: var(--soft);
-        white-space: nowrap;
-      }
-      .proj {
-        padding: 1.8mm 0 2mm;
-        border-bottom: 0.25mm solid var(--line);
-      }
-      .proj:last-child {
-        border-bottom: 0;
-      }
-      .proj-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 3mm;
-      }
-      .proj-head strong {
-        font-size: 9.4pt;
-        font-weight: 700;
-      }
-      .proj-head .sub {
-        margin-left: 1.4mm;
-        color: var(--soft);
-      }
-      .solo {
-        padding: 0.3mm 2.2mm;
-        border: 0.3mm solid var(--accent-ink);
-        border-radius: 99mm;
-        font-size: 6.4pt;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        color: var(--accent-ink);
-      }
-      .main ul {
-        margin: 1.4mm 0 0;
-        padding: 0;
-        list-style: none;
-      }
-      .main li {
-        position: relative;
-        padding-left: 3.6mm;
-        margin-top: 0.7mm;
-      }
-      .main li::before {
-        content: "";
-        position: absolute;
-        left: 0.2mm;
-        top: 1.5mm;
-        width: 1.3mm;
-        height: 1.3mm;
-        background: var(--accent-ink);
-        transform: rotate(45deg);
-      }
-      .main li b {
-        font-weight: 700;
-      }
-      .chips {
-        display: flex;
-        flex-wrap: wrap;
-        flex: 1;
-        gap: 1.3mm;
-        margin-top: 1.4mm;
-      }
-      .chips span {
-        padding: 0.5mm 2mm;
-        border-radius: 1.2mm;
-        font-size: 6.6pt;
-        font-weight: 500;
-        background: var(--sand);
-      }
-      .links {
-        margin-left: auto;
-        padding-top: 1.4mm;
-        font-size: 7.4pt;
-        font-weight: 700;
-        white-space: nowrap;
-        color: var(--accent-ink);
-      }
-      .links a + a {
-        margin-left: 3mm;
-      }
-      .row {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: 3mm;
-      }
-      .plain {
-        margin-top: 1.2mm;
-      }
-
-      /* Sidebar */
-      aside {
-        padding: 6mm 5.4mm 5mm;
-        border-radius: 5mm;
-        background: var(--sand);
-      }
-      aside section + section {
-        margin-top: 5mm;
-      }
-      .skill + .skill {
-        margin-top: 2mm;
-      }
-      .skill dt {
-        font-size: 6.2pt;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        color: var(--faint);
-        text-transform: uppercase;
-      }
-      .skill dd {
-        margin-top: 0.4mm;
-        font-size: 8pt;
-        line-height: 1.35;
-        color: var(--soft);
-      }
-      .skill dd b {
-        color: var(--ink);
-        font-weight: 700;
-      }
-      .lang {
-        display: flex;
-        justify-content: space-between;
-        padding: 1mm 0;
-        border-bottom: 0.25mm dashed #cfc9bf;
-        font-size: 8pt;
-        color: var(--soft);
-      }
-      .lang:last-child {
-        border-bottom: 0;
-      }
-      .lang b {
-        font-weight: 700;
-        color: var(--ink);
-      }
-      .edu + .edu {
-        margin-top: 2.4mm;
-      }
-      .edu strong {
-        display: block;
-        font-size: 8.4pt;
-        font-weight: 700;
-      }
-      .edu em {
-        display: block;
-        font-style: normal;
-        font-size: 7.2pt;
-        font-weight: 600;
-        color: var(--accent-ink);
-      }
-      .edu span {
-        display: block;
-        font-size: 7.6pt;
-        color: var(--soft);
-      }
-
-      .portfolio {
-        display: block;
-        margin-top: 5mm;
-        padding: 4mm;
-        border-radius: 4mm;
-        color: #fff;
-        background: var(--dark);
-      }
-      .portfolio-top {
-        display: flex;
-        align-items: center;
-        gap: 3.4mm;
-      }
-      .portfolio img {
-        width: 20mm;
-        height: 20mm;
-        padding: 1.2mm;
-        border-radius: 2.2mm;
-        background: #fff;
-      }
-      .portfolio strong {
-        display: block;
-        font-size: 9pt;
-        font-weight: 700;
-      }
-      .portfolio .what {
-        margin-top: 0.6mm;
-        font-size: 7pt;
-        line-height: 1.3;
-        color: #b9b3a8;
-      }
-      .portfolio .scan {
-        margin-top: 1.4mm;
-        font-size: 7.4pt;
-        font-weight: 700;
-        color: var(--accent);
-      }
-      .portfolio .url {
-        margin-top: 3mm;
-        padding-top: 2.4mm;
-        border-top: 0.25mm solid rgba(255, 255, 255, 0.18);
-        font-size: 7.4pt;
-        font-weight: 600;
-      }
-    </style>
-  </head>
-  <body>
-    <header class="hero">
-      <p class="eyebrow">FULLSTACK DEVELOPER</p>
-      <h1>Artur Yediharov</h1>
-      <p class="tagline">Laravel · React · TypeScript · Go <span>· Interface to machine.</span></p>
-      <p class="pill"><i></i>Open to employment &amp; contract work · on site or remote</p>
-
-      <ul class="contact">
-        <li>
-          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
-          <a href="mailto:arturedigarov07@gmail.com">arturedigarov07@gmail.com</a>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg>
-          <a href="https://artur-yediharov.vercel.app">artur-yediharov.vercel.app</a>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></svg>
-          <a href="tel:+4915172367589">+49 151 72367589</a>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5m12 4.5v-3a2.6 2.6 0 0 0-.7-2c3-.3 6-1.5 6-6.6A5 5 0 0 0 19 6.3 4.6 4.6 0 0 0 18.9 3S17.7 2.6 15 4.4a13 13 0 0 0-6 0C6.3 2.6 5.1 3 5.1 3A4.6 4.6 0 0 0 5 6.3 5 5 0 0 0 3.7 9.9c0 5.1 3 6.3 6 6.6a2.6 2.6 0 0 0-.7 2v3" /></svg>
-          <a href="https://github.com/ArturEdigarov">github.com/ArturEdigarov</a>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
-          <span>Hameln · Hannover region</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 10v7M8 7v.01M12 17v-4a2.5 2.5 0 0 1 5 0v4M12 10v7" /></svg>
-          <a href="https://www.linkedin.com/in/artur-yediharov-0b2524372/">linkedin.com/in/artur-yediharov</a>
-        </li>
-      </ul>
-
-      <div class="portrait-wrap">
-        <img class="portrait" src="portrait.jpg" alt="Portrait of Artur Yediharov" />
-      </div>
-    </header>
-
-    <div class="kpis">
-      <div class="kpi"><b>232</b><i></i><span>automated Pest tests</span></div>
-      <div class="kpi"><b>250</b><i></i><span>guests at a live event</span></div>
-      <div class="kpi"><b>4</b><i></i><span>projects built solo</span></div>
-      <div class="kpi"><b>1+</b><i></i><span>year as a developer</span></div>
-    </div>
-
-    <div class="body">
-      <main class="main">
-        <section>
-          <h2>PROFILE</h2>
-          <p class="profile">
-            Fullstack developer with over a year of commercial experience: rebuilt a booking system that ran on plain PHP
-            since 2008 with <b>Laravel</b> and <b>Filament</b>, and wrote all the software of a cocktail machine in
-            <b>Go</b> and <b>React</b> (250 guests at an event). Clean features with tests and CI/CD.
-          </p>
-        </section>
-
-        <section>
-          <h2>EXPERIENCE</h2>
-          <div class="job">
-            <div><strong>Software developer</strong> <span class="where">· SOL Webservice &amp; Consulting</span></div>
-            <time>10/2025 – PRESENT</time>
-          </div>
-
-          <div class="proj">
-            <div class="proj-head">
-              <div><strong>FeWoBooking</strong><span class="sub">Holiday-home booking system</span></div>
-              <span class="solo">SOLO</span>
-            </div>
-            <ul>
-              <li>
-                <b>Rebuilt from scratch</b> a system that ran on plain PHP since 2008 (Laravel 13, Filament 5);
-                <b>ported the price engine</b> and added <b>232 Pest tests</b> and a GitHub Actions pipeline
-              </li>
-              <li>
-                Multi-property dashboard, availability calendar, flow from request to rental contract, seasons,
-                discounts, vouchers, tourist tax, light/dark theme
-              </li>
-            </ul>
-            <div class="chips"><span>Laravel 13</span><span>Filament 5</span><span>PHP</span><span>Pest</span><span>GitHub Actions</span></div>
-          </div>
-
-          <div class="proj">
-            <div class="proj-head">
-              <div><strong>SOLMIX</strong><span class="sub">Automated cocktail machine</span></div>
-              <span class="solo">SOLO</span>
-            </div>
-            <ul>
-              <li>
-                Wrote all of the software solo: a <b>Go controller</b> doses by pump flow rate and switches
-                <b>9 pumps</b> through Raspberry Pi GPIO
-              </li>
-              <li>
-                <b>React touch UI</b> with QR and barcode ordering (fullscreen Wails app), a pump calibration screen and
-                a phone app with volume and alcohol limits
-              </li>
-              <li>Tested on a working machine, used live at an event with <b>250 guests</b></li>
-            </ul>
-            <div class="chips"><span>Go</span><span>React</span><span>TypeScript</span><span>Wails</span><span>Raspberry Pi</span></div>
-          </div>
-
-          <div class="proj">
-            <div class="proj-head">
-              <div><strong>Magento 2 shops</strong><span class="sub">Support &amp; development · modehus.de</span></div>
-            </div>
-            <ul>
-              <li>
-                Maintained e-commerce shops such as <b>Intersport</b>, <b>Wellner</b> and <b>pieperconcept.shop</b>:
-                optimization, new features, design updates
-              </li>
-            </ul>
-          </div>
-
-          <div class="job" style="margin-top: 1.4mm">
-            <div><strong>Barkeeper</strong> <span class="where">· Ciao Napoli &amp; Me Lounge</span></div>
-            <time>08/2024 – 10/2025</time>
-          </div>
-          <p class="plain">Speed, accuracy and teamwork in rush hours, responsibility in guest contact.</p>
-        </section>
-
-        <section>
-          <h2>MORE PROJECTS</h2>
-          <div class="proj" style="padding-top: 0">
-            <div class="proj-head">
-              <div><strong>Kohlhoff Projekte</strong><span class="sub">Company website · 2026 · solo</span></div>
-            </div>
-            <p class="plain">Built the whole website on my own for a real estate company.</p>
-            <div class="row">
-              <div class="chips"><span>WordPress</span><span>Elementor</span></div>
-              <div class="links"><a href="https://kohlhoffprojekte.de/">→ kohlhoffprojekte.de</a></div>
-            </div>
-          </div>
-          <div class="proj">
-            <div class="proj-head">
-              <div><strong>Garov Social</strong><span class="sub">Social network · 2026 · personal, solo</span></div>
-            </div>
-            <p class="plain">Sign-in, image posts, likes, profiles, infinite scroll, search; PWA, live on Vercel.</p>
-            <div class="row">
-              <div class="chips"><span>React</span><span>TypeScript</span><span>Appwrite</span><span>TanStack Query</span></div>
-              <div class="links">
-                <a href="https://garov-social-app-mvp.vercel.app/sign-in">→ Live app</a>
-                <a href="https://github.com/ArturEdigarov/Garov-Social-App">→ GitHub</a>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <aside>
-        <section>
-          <h2>SKILLS</h2>
-          <dl>
-            <div class="skill"><dt>Frontend</dt><dd><b>React, TypeScript</b>, JavaScript, Tailwind CSS, Vite, Three.js, GSAP</dd></div>
-            <div class="skill"><dt>Backend &amp; hardware</dt><dd>PHP (<b>Laravel</b>, Filament), <b>Go</b>, Appwrite, Raspberry Pi (GPIO)</dd></div>
-            <div class="skill"><dt>Quality &amp; DevOps</dt><dd>Pest, GitHub Actions (CI/CD), Git, Docker, Vercel</dd></div>
-            <div class="skill"><dt>CMS &amp; e-commerce</dt><dd><b>Magento 2</b>; websites with WordPress and TYPO3</dd></div>
-          </dl>
-        </section>
-
-        <section>
-          <h2>LANGUAGES</h2>
-          <div class="lang"><span>German</span><b>B2</b></div>
-          <div class="lang"><span>English</span><b>B2</b></div>
-          <div class="lang"><span>Russian</span><b>Native</b></div>
-          <div class="lang"><span>Ukrainian</span><b>Native</b></div>
-          <div class="lang"><span>Driving licence</span><b>Class B, AM, L</b></div>
-        </section>
-
-        <section>
-          <h2>EDUCATION</h2>
-          <div class="edu"><strong>Schiller-Gymnasium, Hameln</strong><em>since 09/2022 · part-time</em><span>Bilingual, maths focus</span></div>
-          <div class="edu"><strong>IT STEP Computer Academy</strong><em>09/2020 – 09/2021</em><span>Frontend engineering, 12 months</span></div>
-          <div class="edu"><strong>Lyceum 150, Kharkiv</strong><em>until 06/2024</em><span>Abitur equivalent, grade 1.66</span></div>
-        </section>
-
-        <a class="portfolio" href="https://artur-yediharov.vercel.app">
-          <div class="portfolio-top">
-            <img src="qr-portfolio.svg" alt="QR code to the portfolio" />
-            <div>
-              <strong>Portfolio</strong>
-              <div class="what">Live projects &amp; code</div>
-              <div class="scan">Scan →</div>
-            </div>
-          </div>
-          <div class="url">artur-yediharov.vercel.app</div>
-        </a>
-      </aside>
-    </div>
-  </body>
-</html>
+<head>
+<meta charset="utf-8"><title>Artur Yediharov – Resume</title>
+<meta name="author" content="Artur Yediharov">
+<style>
+@font-face { font-family: Resume; font-weight: 400; src: url("fonts/Inter_400Regular.ttf") }
+@font-face { font-family: Resume; font-weight: 600; src: url("fonts/Inter_600SemiBold.ttf") }
+@font-face { font-family: Resume; font-weight: 700; src: url("fonts/Inter_700Bold.ttf") }
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body { width: 210mm; height: 297mm; font: 8.7pt/1.38 Resume, Arial, sans-serif; color: #1d1d22; display: flex; flex-direction: column }
+a { color: inherit; text-decoration: none }
+header { position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center; gap: 8mm;
+  padding: 7mm 16mm; color: #fff; background: #171512; border-bottom: 1.2mm solid #c8b4f6 }
+header::before, header::after { content: ""; position: absolute; border: .3mm solid rgba(255, 255, 255, .1); border-radius: 50% }
+header::before { width: 120mm; height: 120mm; top: -50mm; right: -34mm }
+header::after { width: 84mm; height: 84mm; top: -32mm; right: -16mm }
+header img { position: relative; z-index: 1; flex: none; width: 34mm; height: 42mm; object-fit: cover; object-position: 50% 20%;
+  border: .7mm solid #c8b4f6; border-radius: 4mm }
+h1 { font-size: 29pt; line-height: 1.08; font-weight: 700; letter-spacing: -.03em }
+.role { font-size: 11.6pt; font-weight: 600; color: #c8b4f6; margin: 1.4mm 0 3mm }
+.contact { color: #e4e0da; font-size: 8.7pt; line-height: 1.6 }
+.contact .link { color: #fff }
+main { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 5mm 16mm 6mm }
+h2 { display: flex; align-items: center; gap: 2.4mm; font-size: 10.2pt; font-weight: 700; color: #5530ad; margin-bottom: 1.2mm }
+h2::before { content: ""; width: 5mm; height: 1mm; border-radius: 1mm; background: #5530ad }
+h2::after { content: ""; flex: 1; height: .25mm; background: #dcd6ea }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm }
+.row span:last-child { color: #5530ad; font-weight: 600; font-size: 8.3pt; white-space: nowrap }
+h3 { font-size: 9.4pt; font-weight: 700 }
+h4 { font-size: 8.9pt; font-weight: 600; margin-top: 1.2mm }
+h4 span, .row h3 span:last-child, h3 span { font-weight: 400; font-size: inherit; color: #55555e }
+.work { border-left: .5mm solid #dccff8; padding-left: 3.4mm; margin-top: .6mm }
+ul { padding-left: 3.6mm; margin-top: .2mm }
+li { margin-top: .2mm }
+li::marker { color: #5530ad }
+.skills div { padding: 2.2mm 4mm 2.4mm; border-radius: 2.5mm; background: #f5f2fb }
+.skills p + p { margin-top: .5mm }
+.skills b { font-weight: 600 }
+.proj + .proj { margin-top: .9mm }
+.link { color: #5530ad; font-weight: 400 }
+</style></head><body>
+<header><div><h1>Artur Yediharov</h1><p class="role">Fullstack Developer · Laravel, React, TypeScript</p>
+<div class="contact"><p>Hameln, Hannover region, Germany · on site, hybrid or remote</p>
+<p><a href="mailto:arturedigarov07@gmail.com">arturedigarov07@gmail.com</a> · <a href="tel:+4915172367589">+49 151 72367589</a></p>
+<p><a class="link" href="https://artur-yediharov.vercel.app">artur-yediharov.vercel.app</a> · <a class="link" href="https://github.com/ArturEdigarov">github.com/ArturEdigarov</a></p>
+<p><a class="link" href="https://www.linkedin.com/in/artur-yediharov-0b2524372/">linkedin.com/in/artur-yediharov-0b2524372</a></p>
+</div></div><img src="portrait.jpg" alt="Artur Yediharov"></header>
+<main>
+<section><h2>Profile</h2>
+<p>Fullstack developer with over a year of commercial experience on client projects. I rebuilt a booking system from 2008 on Laravel and Filament, and wrote all the software for a cocktail machine that served an event with 250 guests. I currently manage two employees and work directly with clients. AI tools such as Claude Code are part of how I work, backed by automated tests and CI.</p>
+</section>
+<section class="skills"><h2>Skills</h2>
+<div><p><b>Backend:</b> PHP, Laravel, Filament, Go, MySQL, Appwrite</p>
+<p><b>Frontend:</b> TypeScript, JavaScript, React, Tailwind CSS, TanStack Query, Three.js, Vite</p>
+<p><b>AI in development:</b> Claude Code, AI-assisted development, integrating AI agents into the development workflow</p>
+<p><b>AI, currently building up:</b> LLM API integration, retrieval-augmented generation (RAG), AI agents</p>
+<p><b>Quality and DevOps:</b> Pest, GitHub Actions (CI/CD), Git, pull requests, Docker, Vercel</p>
+<p><b>CMS and e-commerce:</b> Magento 2, WordPress, Elementor, TYPO3</p>
+</div></section>
+<section><h2>Experience</h2>
+<div class="row"><h3>Software Developer <span>· SOL Webservice &amp; Consulting</span></h3>
+<span>10/2025 – present</span></div><div class="work"><h4>Team management and client contact <span>· 2 employees</span></h4>
+<ul><li>Break projects down into tasks, delegate them to two employees and manage deadlines</li>
+<li>Communicate directly with clients</li>
+</ul>
+<h4>FeWoBooking <span>· holiday-home booking system · Laravel 13, Filament 5, MySQL, Pest</span></h4>
+<ul><li>Rebuilt a plain PHP system, in use since 2008, on Laravel and Filament as the only developer</li>
+<li>Carried over the pricing rules of the old system: seasons, discounts, vouchers and tourist tax</li>
+<li>Built the flow from request to rental contract, an availability calendar and a dashboard for multiple properties</li>
+<li>Set up GitHub Actions to run automated tests and code style checks on every pull request</li>
+</ul>
+<h4>SOLMIX <span>· cocktail machine software · Go, React, TypeScript, Wails, Raspberry Pi</span></h4>
+<ul><li>Wrote all the software alone: a controller in Go, a touch interface in React and a web app for phones</li>
+<li>Controlled 9 pumps through GPIO and converted recipes into pump runtimes from measured flow rates</li>
+<li>Built ordering by QR code and barcode, with fixed limits for volume and alcohol</li>
+</ul>
+<h4>Magento 2 shops <span>· maintenance and development</span></h4>
+<ul><li>Optimized shops such as Intersport, Wellner and pieperconcept.shop and added new features and designs</li>
+</ul>
+</div><div style="margin-top:1.4mm"><div class="row"><h3>Bartender <span>· Ciao Napoli &amp; Me Lounge</span></h3>
+<span>08/2024 – 10/2025</span></div></div></section>
+<section><h2>More projects</h2>
+<div class="proj"><h3>Garov Social <span>· React, TypeScript, Appwrite, TanStack Query, Zod ·</span> <a class="link" href="https://garov-social-app-mvp.vercel.app">garov-social-app-mvp.vercel.app</a></h3>
+<p>Social network with sign-in, image posts, likes, follows, search and infinite scroll.</p>
+</div><div class="proj"><h3>3D portfolio <span>· React Three Fiber, TypeScript, GSAP, Zustand ·</span> <a class="link" href="https://artur-yediharov.vercel.app">artur-yediharov.vercel.app</a></h3>
+<p>Interactive 3D scene that turns into a working macOS desktop, or an iOS home screen on a phone.</p>
+</div><div class="proj"><h3>Kohlhoff Projekte <span>· WordPress, Elementor ·</span> <a class="link" href="https://kohlhoffprojekte.de">kohlhoffprojekte.de</a></h3>
+<p>Website for a real estate company, built on my own.</p>
+</div></section>
+<section><h2>Education</h2>
+<div class="row"><h3>Schiller-Gymnasium, Hameln <span>· bilingual track, maths focus, part-time</span></h3>
+<span>09/2022 – present</span></div><div class="row"><h3>Lyceum 150, Kharkiv <span>· Abitur equivalent, grade 1.66</span></h3>
+<span>until 06/2024</span></div><div class="row"><h3>IT STEP Computer Academy <span>· frontend engineering, 12 months</span></h3>
+<span>09/2020 – 09/2021</span></div></section>
+<section><h2>Languages</h2>
+<p>German B2 (goal: C1) · English B2 · Russian native · Ukrainian native · Driving licence class B</p>
+</section>
+</main></body></html>
