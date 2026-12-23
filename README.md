@@ -25,7 +25,7 @@ src/
   ios/      the phone home screen
   store/    Zustand stores
   components/
-resume/     source of the one-page resume (HTML)
+resume/     source of the one-page resume in English and German (HTML)
 ```
 
 ## Run it locally
