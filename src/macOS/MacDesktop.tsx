@@ -1,6 +1,7 @@
 import { NavBar, Welcome, Dock, Desktop } from "./components"
 import { Contact, Finder, ImageFile, Photos, Safari, Terminal, TextFile } from "./components/windows";
 import useWindowStore from "./store/window";
+import useSwipeBack from "./hooks/useSwipeBack";
 import gsap from "gsap";
 import { Draggable } from "gsap/Draggable"
 import { lazy, Suspense, useEffect, useState } from "react";
@@ -9,7 +10,14 @@ import "./MacOs2.css";
 // react-pdf is heavy, so it is fetched only when the resume is opened for the first time.
 const Resume = lazy(() => import("./components/windows/Resume"));
 gsap.registerPlugin(Draggable);
-const MacDesktop = ({ onClose }: { onClose: () => void }) => {
+interface MacDesktopProps {
+  onClose: () => void;
+  // Touch screens: leaves the desktop and scrolls the story back.
+  onSwipeBack: () => void;
+}
+
+const MacDesktop = ({ onClose, onSwipeBack }: MacDesktopProps) => {
+  useSwipeBack(onSwipeBack);
   const resumeOpen = useWindowStore((s) => s.windows.resume.isOpen);
   // Once the resume has been opened, keep it mounted so closing and reopening is instant.
   const [resumeRequested, setResumeRequested] = useState(resumeOpen);
