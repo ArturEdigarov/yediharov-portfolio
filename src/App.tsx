@@ -6,7 +6,7 @@ import { SceneReady } from './components/SceneReady.tsx'
 import Loader from './components/Loader.tsx'
 import { HtmlContent } from './components/HtmlContent.tsx'
 import { AnimatePresence, motion } from 'framer-motion'
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import useIsPhone from './hooks/useIsPhone.ts'
 import useLandingStore from './store/landing.ts'
 
@@ -27,11 +27,11 @@ const isProjectOpen = useLandingStore((s) => s.openProjectSlug !== null)
 const sceneReady = useLandingStore((s) => s.sceneReady)
 const isPhone = useIsPhone()
 
-// Leaving the phone screen returns to the story: scroll back up so the scene wakes up again.
-const leavePhoneScreen = () => {
+// Leaving the desktop by touch returns to the story: scroll back up so the scene wakes up again.
+const returnToStory = useCallback(() => {
   setIsDesktopOpen(false)
   useLandingStore.getState().goToChapter(2)
-}
+}, [])
 
 // Once the first screen is up and the browser is idle, fetch the desktop and its wallpaper
 // so they are already there by the end of the scroll.
@@ -119,7 +119,7 @@ useEffect(() => {
           >
             
             <Suspense fallback={null}>
-              {isPhone ? <IosDesktop onClose={leavePhoneScreen} /> : <MacDesktop onClose={() => setIsDesktopOpen(false)} />}
+              {isPhone ? <IosDesktop onClose={returnToStory} /> : <MacDesktop onClose={() => setIsDesktopOpen(false)} onSwipeBack={returnToStory} />}
             </Suspense>
           </motion.div>
         )}

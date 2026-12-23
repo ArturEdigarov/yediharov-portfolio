@@ -54,6 +54,8 @@ body {
   width: 100dvw;
   height: 100dvh;
   overflow: hidden;
+  /* Swiping down goes back through the story, so it must not pull-to-refresh the page. */
+  overscroll-behavior: none;
 }
 
 body {
